@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة الإدارة والعائد اليومي وتنبيهات الـ48 ساعة — درة القصيم</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/site.css" />
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div>⚙️ لوحة قيادة داخلية لإدارة درة القصيم (إسلام / صالح الرشيد)</div>
+      <div class="topbar-phones">
+        <a href="tel:+966553453710"><span class="phone-tag">الأساسي:</span> 0553453710</a>
+        <a href="tel:+9665658321"><span class="phone-tag">الثاني:</span> 0565858321</a>
+      </div>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="index.html"><div class="brand-mark">د</div><div class="brand-text"><strong>لوحة قيادة درة القصيم</strong><span>Yield &amp; 48h Empty-Slot Tool</span></div></a>
+      <nav class="nav-links">
+        <a href="index.html">الرئيسية</a>
+        <a href="studio.html">الاستوديو</a>
+        <a href="corporate.html">الشركات</a>
+        <a href="partners.html">الشركاء</a>
+        <a class="active" href="command.html">لوحة الإدارة</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="section-paper">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">استراتيجية تقسيم اليوم (Day-Part Yield Management)</span>
+        <h2 class="section-title">محاكي الإيرادات الشهرية وربحية الشرائح</h2>
+        <p class="section-lead">القاعدة الذهبية: تقويم واحد فقط بدون تضارب — لا تصوير صباح خروج نزيل، وفاصل تنظيف إلزامي 3 ساعات.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>أدخل الحجوزات الشهرية المتوقعة</h3>
+          <div class="form-grid" style="margin-top:12px">
+            <div class="field"><label>ليالي وسط الأسبوع (× 450)</label><input id="mMid" type="number" value="6" min="0" /></div>
+            <div class="field"><label>ليالي خميس/جمعة (× 630)</label><input id="mWkd" type="number" value="5" min="0" /></div>
+            <div class="field"><label>جلسات تصوير ساعتان (× 320)</label><input id="mPh2" type="number" value="4" min="0" /></div>
+            <div class="field"><label>نصف يوم تصوير 4 س (× 540)</label><input id="mPh4" type="number" value="1" min="0" /></div>
+            <div class="field"><label>مجلس/اجتماع (× 320)</label><input id="mMtg" type="number" value="2" min="0" /></div>
+            <div class="field"><label>ثابت شهري تقديري (كهرباء/حارس/ماء)</label><input id="mFix" type="number" value="3000" min="0" /></div>
+          </div>
+          <div class="btn-row" style="margin-top:14px">
+            <button class="btn btn-sm btn-dark" onclick="setScenario(3,2,2,0,2)">متحفظ (9 حجوزات)</button>
+            <button class="btn btn-sm btn-gold" onclick="setScenario(6,5,4,1,2)">واقعي مستهدف (18 حجز)</button>
+            <button class="btn btn-sm btn-wa" onclick="setScenario(8,7,5,2,3)">طموح (25 حجز)</button>
+          </div>
+        </div>
+        <div class="summary-box">
+          <h3 style="color:var(--gold-light);margin-bottom:10px">النتيجة الشهرية المتوقعة</h3>
+          <div class="summary-line"><span>إجمالي عدد الحجوزات</span><strong id="kCount">18</strong></div>
+          <div class="summary-line"><span>إجمالي الإيراد</span><strong id="kRev">0 ريال</strong></div>
+          <div class="summary-line"><span>متوسط إيراد الحجز</span><strong id="kAvg">0 ريال</strong></div>
+          <div class="summary-line"><span>التكلفة الثابتة التقديرية</span><strong id="kFix">3,000 ريال</strong></div>
+          <div class="summary-line"><span>متغير تنظيف/عمولات تقديري (12%)</span><strong id="kVar">0 ريال</strong></div>
+          <div class="summary-total"><span>الفائض الصافي التقديري</span><span id="kNet">0 ريال</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-dark">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">مولّد تنبيهات الشواغر قبل 48 ساعة</span>
+        <h2 class="section-title">حوّل أي وقت فارغ لحجز سريع عبر شركائك الموافقين فقط</h2>
+        <p class="section-lead">لا يُرسل هذا التنبيه إلا للمكاتب أو المصورات اللاتي وافقن مسبقاً على استقبال الشواغر (دون سبام بارد).</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="form-grid">
+            <div class="field"><label>اليوم / التاريخ</label><input id="sDay" type="text" value="الثلاثاء القادم" /></div>
+            <div class="field"><label>الشريحة المتاحة</label>
+              <select id="sSlot">
+                <option value="فترة صباحية للتصوير أو الاجتماع (8ص–1م)">صباحية (تصوير / اجتماع)</option>
+                <option value="فترة مسائية / مبيت (4م–11ص)">مسائية / مبيت</option>
+                <option value="المجلس المنفصل نهاراً (3 ساعات)">مجلس منفصل (3 ساعات)</option>
+              </select>
+            </div>
+            <div class="field" style="grid-column:1/-1"><label>السعر المعتمد للشريحة</label><input id="sPrice" type="text" value="450 ريال مبيت / 320 ريال ساعتان تصوير" /></div>
+          </div>
+          <button class="btn btn-gold" style="margin-top:14px;width:100%" onclick="genSlotAlert()">توليد رسالة الشاغر</button>
+        </div>
+        <div class="card">
+          <h3>نص التنبيه الجاهز (يحتوي الرقمين الرسميين)</h3>
+          <div id="slotOut" class="copy-box"></div>
+          <button class="btn btn-sm btn-gold" onclick="copyText(document.getElementById('slotOut').textContent, this)">📋 نسخ الرسالة</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer><div class="container copyright">أداة داخلية — شاليه درة القصيم (صالح الرشيد) | الأساسي: 0553453710 | الثاني: 0565858321</div></footer>
+  <script src="assets/js/site.js"></script>
+  <script>
+    function setScenario(a,b,c,d,e){
+      mMid.value=a; mWkd.value=b; mPh2.value=c; mPh4.value=d; mMtg.value=e; calcYield();
+    }
+    function calcYield(){
+      const a=+mMid.value||0, b=+mWkd.value||0, c=+mPh2.value||0, d=+mPh4.value||0, e=+mMtg.value||0;
+      const fix=+mFix.value||0;
+      const cnt = a+b+c+d+e;
+      const rev = a*450 + b*630 + c*320 + d*540 + e*320;
+      const vari = Math.round(rev*0.12);
+      const net = rev - fix - vari;
+      kCount.textContent = cnt;
+      kRev.textContent = rev.toLocaleString("en") + " ريال";
+      kAvg.textContent = (cnt?Math.round(rev/cnt):0).toLocaleString("en") + " ريال";
+      kFix.textContent = fix.toLocaleString("en") + " ريال";
+      kVar.textContent = vari.toLocaleString("en") + " ريال";
+      kNet.textContent = net.toLocaleString("en") + " ريال";
+    }
+    function genSlotAlert(){
+      slotOut.textContent = `تنبيه توفر سريع لشركائنا في بريدة — شاليه درة القصيم (القاع البارد) 🏡\nالموعد الشاغر: ${sDay.value}\nالشريحة: ${sSlot.value}\nالسعر المعتمد: ${sPrice.value}\n(مسبح بسور أمان للأطفال + كوخ أوروبي + مجلس منفصل)\nأولوية الحجز مع تسجيل الإحالة باسمكم:\nhttps://nanamiturknanaturk-rgb.github.io/durrat-al-qassim/\nللتأكيد الفوري: الأساسي 0553453710 | الثاني الرسمي 0565858321`;
+    }
+    document.addEventListener("DOMContentLoaded", ()=>{
+      ["mMid","mWkd","mPh2","mPh4","mMtg","mFix"].forEach(id=>document.getElementById(id).addEventListener("input",calcYield));
+      calcYield(); genSlotAlert();
+    });
+  </script>
+</body>
+</html>

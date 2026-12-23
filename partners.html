@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بوابة الشركاء ومولّد روابط الإحالة — شاليه درة القصيم</title>
+  <meta name="description" content="انضم مجاناً لشراكة درة القصيم بدون رسوم: عمولة حتى 10% للمصورات ومنظمي المناسبات والمكاتب العقارية. أنشئ رابط الإحالة الشخصي ورسالتك الجاهزة فوراً." />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/site.css" />
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div>🤝 برنامج الإحالات الصفري (0 ريال اشتراك • صرف خلال 7 أيام من التحصيل)</div>
+      <div class="topbar-phones">
+        <a href="tel:+966553453710"><span class="phone-tag">الأساسي:</span> 0553453710</a>
+        <a href="tel:+9665658321"><span class="phone-tag">الثاني:</span> 0565858321</a>
+      </div>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="index.html"><div class="brand-mark">د</div><div class="brand-text"><strong>بوابة شركاء درة القصيم</strong><span>Zero-Cost Referral Generator</span></div></a>
+      <button class="menu-btn">☰</button>
+      <nav class="nav-links">
+        <a href="index.html">الرئيسية</a>
+        <a href="studio.html">استوديو التصوير</a>
+        <a href="corporate.html">الشركات والعيادات</a>
+        <a class="active" href="partners.html">بوابة الشركاء</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="section-dark">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">أداة تفاعلية للشركاء والمكاتب العقارية والمصورات</span>
+        <h2 class="section-title">أنشئ رابط إحالتك الشخصي ورسالة عملائك خلال 10 ثوانٍ</h2>
+        <p class="section-lead">كل عميل يضغط رابطك سيصلنا تلقائياً مع <strong>كودك الشخصي</strong> داخل رسالة الواتساب — لضمان تتبع إحالتك بدقة 100% وحفظ حقك.</p>
+      </div>
+      <div class="grid-2" style="align-items:start">
+        <div class="card">
+          <h3 style="margin-bottom:14px">بيانات الشريك</h3>
+          <div class="field" style="margin-bottom:12px">
+            <label for="pname">اسمك / اسم الاستوديو / المكتب العقاري</label>
+            <input id="pname" type="text" placeholder="مثال: مكتب الخضير للعقارات أو استوديو ريم" />
+          </div>
+          <div class="field" style="margin-bottom:12px">
+            <label for="pcat">نوع الشراكة</label>
+            <select id="pcat">
+              <option value="PH" data-rate="10% من قيمة الحجز">مصورة / استوديو تصوير (10%)</option>
+              <option value="EV" data-rate="8% من قيمة الحجز">منظم / منسقة مناسبات (8%)</option>
+              <option value="RE" data-rate="5% بحد أقصى 150 ريال">مكتب عقاري (5% بحد 150 ريال)</option>
+              <option value="IN" data-rate="10% بحد أقصى 100 ريال">مؤثر / صانع محتوى محلي (10% بحد 100 ريال)</option>
+              <option value="CO" data-rate="خصم مؤسسي 5%">شركة / عيادة (خصم مؤسسي 5%)</option>
+              <option value="GU" data-rate="ميزة إحالة ضيف">ضيف سابق محيل</option>
+            </select>
+          </div>
+          <div class="field" style="margin-bottom:14px">
+            <label for="pcode">كود قصير مقترح (بالإنجليزي بدون مسافات)</label>
+            <input id="pcode" type="text" placeholder="مثال: REEM01" dir="ltr" />
+          </div>
+          <button class="btn btn-gold" style="width:100%" onclick="generatePartner()">✨ أنشئ الرابط والرسالة الآن</button>
+        </div>
+
+        <div class="card">
+          <h3>مخرجاتك الجاهزة للمشاركة</h3>
+          <label style="font-size:12.5px;color:var(--gold-light);font-weight:700">1. رابطك المتتبع الخاص (ضعه في البايو أو أرسله للعميل):</label>
+          <div id="outLink" class="copy-box" dir="ltr">https://nanamiturknanaturk-rgb.github.io/durrat-al-qassim/?ref=PARTNER</div>
+          <button class="btn btn-sm btn-outline" onclick="copyText(document.getElementById('outLink').textContent, this)">📋 نسخ الرابط</button>
+
+          <label style="font-size:12.5px;color:var(--gold-light);font-weight:700;display:block;margin-top:16px">2. رسالة واتساب جاهزة لإرسالها لعملائك:</label>
+          <div id="outMsg" class="copy-box"></div>
+          <div class="btn-row">
+            <button class="btn btn-sm btn-gold" onclick="copyText(document.getElementById('outMsg').textContent, this)">📋 نسخ الرسالة</button>
+            <a id="regPrimary" class="btn btn-sm btn-wa" target="_blank" rel="noopener" href="#">تثبيت الكود على 0553453710</a>
+            <a id="regSecondary" class="btn btn-sm btn-outline" target="_blank" rel="noopener" href="#">أو 0565858321</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-paper">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">جدول العمولات والشروط المعتمدة رسمياً</span>
+        <h2 class="section-title">شفافية تامة — لا إنفاق مقدم، ولا التزامات شهرية</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>فئة الشريك</th><th>الميزة / العمولة المعتمدة</th><th>شروط الاستحقاق</th><th>الصرف</th></tr></thead>
+          <tbody>
+            <tr><td><strong>مصورة / استوديو تصوير</strong></td><td>10%</td><td>اكتمال الخدمة والتحصيل الكامل</td><td>خلال 7 أيام</td></tr>
+            <tr><td><strong>منظم / منسقة مناسبات</strong></td><td>8%</td><td>كود صالح 30 يوماً لكل إحالة</td><td>خلال 7 أيام</td></tr>
+            <tr><td><strong>مكتب عقاري (شاملة الـ60 مكتباً)</strong></td><td>5% (بحد أقصى 150 ريال)</td><td>إحالة موثقة باسم المكتب</td><td>خلال 7 أيام</td></tr>
+            <tr><td><strong>مؤثر / صانع محتوى محلي</strong></td><td>10% (بحد أقصى 100 ريال)</td><td>محتوى حقيقي بكود إحالة</td><td>خلال 7 أيام</td></tr>
+            <tr><td><strong>شركة / عيادة / مستشفى</strong></td><td>خصم مؤسسي 5% مباشر</td><td>دون عمولات مرضى التزاماً بالنظام</td><td>مباشر بالحجز</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer><div class="container copyright">شاليه درة القصيم — القاع البارد، بريدة 52363 | الأساسي: 0553453710 | الثاني الرسمي: 0565858321 | doort00qassim@gmail.com</div></footer>
+  <script src="assets/js/site.js"></script>
+  <script>
+    function generatePartner() {
+      const name = document.getElementById("pname").value.trim() || "شريك درة القصيم";
+      const sel = document.getElementById("pcat");
+      const opt = sel.options[sel.selectedIndex];
+      const rawCode = document.getElementById("pcode").value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
+      const code = rawCode || (opt.value + Math.floor(100 + Math.random()*899));
+      const link = `https://nanamiturknanaturk-rgb.github.io/durrat-al-qassim/?ref=${code}`;
+      const msg = `أرشّح لكم شاليه درة القصيم في القاع البارد ببريدة 🏡\nكوخ أوروبي خاص • مسبح بسور أمان للأطفال • مجلس كبير منفصل وجلسات خارجية.\nشاهدوا الصور والأسعار واحجزوا مباشرة مع كودنا (${code}) لأولوية الرد:\n${link}\nالرقم الأساسي: 0553453710 | الثاني الرسمي: 0565858321`;
+      document.getElementById("outLink").textContent = link;
+      document.getElementById("outMsg").textContent = msg;
+      const regTxt = `السلام عليكم، أرغب بتثبيت كود الشراكة (${code}) باسم: ${name}\nالفئة: ${opt.text}\nالرابط: ${link}`;
+      document.getElementById("regPrimary").href = `https://wa.me/966553453710?text=${encodeURIComponent(regTxt)}`;
+      document.getElementById("regSecondary").href = `https://wa.me/9665658321?text=${encodeURIComponent(regTxt)}`;
+    }
+    document.addEventListener("DOMContentLoaded", generatePartner);
+  </script>
+</body>
+</html>

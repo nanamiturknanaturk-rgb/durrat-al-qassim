@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nanamiturknanaturk-rgb.github.io/durrat-al-qassim/sitemap.xml
