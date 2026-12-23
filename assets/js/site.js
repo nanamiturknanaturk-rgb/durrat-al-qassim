@@ -10,7 +10,7 @@ window.DURRA = {
   email: "doort00qassim@gmail.com",
   phones: {
     primary: { local: "0553453710", intl: "966553453710", label: "الرقم الأساسي" },
-    secondary: { local: "0565858321", intl: "9665658321", label: "الرقم الثاني الرسمي" }
+    secondary: { local: "0565858321", intl: "966565858321", label: "الرقم الثاني الرسمي" }
   }
 };
 

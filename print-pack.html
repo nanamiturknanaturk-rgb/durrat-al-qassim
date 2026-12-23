@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حزمة الطباعة الميدانية الشاملة (4 صفحات A4) — شاليه درة القصيم</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    @page { size: A4; margin: 9mm; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Cairo", "Tahoma", Arial, sans-serif; direction: rtl; background: #e9e4d8; color: #0f2620; }
+    .no-print { position: sticky; top: 0; z-index: 50; background: #0c221c; color: #f5eedb; padding: 12px 18px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 3px solid #c6a25c; }
+    .no-print button { background: #c6a25c; color: #081814; border: none; border-radius: 10px; padding: 10px 20px; font-weight: 900; font-size: 14.5px; cursor: pointer; font-family: inherit; }
+    .no-print a { color: #f0d79f; text-decoration: none; font-weight: 700; font-size: 13px; margin-inline-start: 12px; }
+    .a4-page { width: 210mm; min-height: 277mm; max-height: 278mm; overflow: hidden; margin: 14px auto; background: #fff; border: 2px solid #c6a25c; border-radius: 8px; padding: 10mm 11mm; page-break-after: always; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 10px 30px rgba(0,0,0,.12); }
+    .a4-page:last-of-type { page-break-after: auto; }
+    .hdr-dark { background: linear-gradient(135deg, #0b1f1a, #173b31); color: #f7f2e6; padding: 14px 18px; border-radius: 12px; border: 2px solid #c6a25c; display: flex; justify-content: space-between; align-items: center; }
+    .hdr-dark h1, .hdr-dark h2 { margin: 0; color: #f0d79f; font-size: 20px; }
+    .hdr-dark p { margin: 4px 0 0; font-size: 12px; color: #d5e2dc; }
+    .badge { display: inline-block; background: #c6a25c; color: #091a15; padding: 2px 10px; border-radius: 999px; font-size: 11px; font-weight: 900; }
+    .box { border: 1.5px solid #d9cbb0; background: #fcfaf4; border-radius: 10px; padding: 10px 13px; }
+    .alert-box { border: 2px solid #b45309; background: #fffbeb; border-radius: 10px; padding: 9px 12px; font-size: 12px; line-height: 1.65; }
+    .qr-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .qr-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .qr-tile { background: #fff; border: 1.5px solid #0f2620; border-radius: 10px; padding: 8px; text-align: center; }
+    .qr-tile img { width: 108px; height: 108px; display: block; margin: 0 auto 5px; }
+    .qr-tile strong { display: block; font-size: 11.5px; color: #0b1f1a; }
+    .qr-tile span { font-size: 10px; color: #52635d; }
+    table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+    th, td { border: 1px solid #c9bda3; padding: 5px 7px; text-align: right; }
+    th { background: #102a23; color: #f0d79f; font-weight: 800; }
+    .cards-6 { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; flex: 1; align-content: space-between; margin: 6mm 0; }
+    .bcard { border: 1.5px dashed #b9935a; border-radius: 10px; background: linear-gradient(135deg, #0b1e19, #15362d); color: #f7f2e6; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; height: 67mm; }
+    .bcard h3 { margin: 0 0 3px; color: #f0d79f; font-size: 14.5px; }
+    .bcard p { margin: 2px 0; font-size: 10.5px; color: #d8e4df; line-height: 1.55; }
+    .bcard .qr-mini { background: #fff; padding: 4px; border-radius: 6px; text-align: center; flex-shrink: 0; }
+    .bcard .qr-mini img { width: 68px; height: 68px; display: block; }
+    .bcard .qr-mini span { display: block; font-size: 8.5px; color: #0b1e19; font-weight: 800; }
+    .ref-line { margin-top: 6px; border-top: 1px dashed #d4b472; padding-top: 4px; font-size: 10px; color: #f0d79f; }
+    .chk-table td { padding: 3.6px 6px; font-size: 10.7px; }
+    .chk-box { display: inline-block; width: 13px; height: 13px; border: 1.5px solid #0f2620; border-radius: 2px; vertical-align: middle; margin: 0 2px; }
+    .ftr { border-top: 1.5px solid #c6a25c; padding-top: 5px; display: flex; justify-content: space-between; font-size: 10.5px; color: #43554f; font-weight: 700; }
+    @media print {
+      body { background: #fff; }
+      .no-print { display: none !important; }
+      .a4-page { margin: 0; border-radius: 0; box-shadow: none; width: auto; min-height: 277mm; max-height: 278mm; }
+    }
+  </style>
+</head>
+<body>
+  <div class="no-print">
+    <div><strong>🖨️ حزمة الطباعة الميدانية والتشغيل — شاليه درة القصيم (4 صفحات A4 متكاملة)</strong></div>
+    <div>
+      <button onclick="window.print()">طباعة الحزمة كاملة / حفظ PDF (4 صفحات)</button>
+      <a href="command.html">لوحة الإدارة</a>
+      <a href="calendar-ops.html">التقويم</a>
+      <a href="contract.html">سند التأكيد</a>
+      <a href="index.html">الرئيسية</a>
+    </div>
+  </div>
+
+  <!-- PAGE 1: In-Chalet Guest Welcome & 5-Star Google Review Standee -->
+  <section class="a4-page">
+    <div class="hdr-dark">
+      <div>
+        <span class="badge">صفحة 1 / 4 — تُوضع داخل الكوخ والمجلس</span>
+        <h1>أهلاً بكم في شاليه درة القصيم ⭐</h1>
+        <p>Welcome to Durrat Al Qassim Chalet — القاع البارد، بريدة 52363 | Plus Code: 7HR682VC+WJ</p>
+      </div>
+      <div style="text-align:left;direction:ltr;font-size:13px;font-weight:900;line-height:1.8">
+        #1: 0553453710<br>#2: 0565858321
+      </div>
+    </div>
+
+    <div class="box" style="font-size:12.5px;line-height:1.85">
+      <strong style="color:#0b1f1a;font-size:14px">نسعد باستضافتكم ونتمنى لكم إقامة هادئة ومريحة:</strong><br>
+      • <strong>مواعيد الحجز المعتمدة:</strong> الدخول <strong>4:00 عصراً</strong> | الخروج <strong>11:00 صباحاً</strong> (فاصل تنظيف إلزامي 3 ساعات قبل الضيف التالي).<br>
+      • <strong>المرافق الموثقة:</strong> كوخ أوروبي خشبي (غرفة نوم مزدوجة + صالة + ركن ميكروويف وغلاية وشاي) + مجلس خارجي كبير منفصل + حديقة ومواقف خاصة + مسبح بسور أمان للأطفال (ديسمبر 2026).<br>
+      • <strong>للمساعدة الفورية أو أي ملاحظة قبل المغادرة:</strong> الحارس والإدارة بخدمتكم مباشرة على <strong>0553453710</strong> أو <strong>0565858321</strong>.
+    </div>
+
+    <div class="alert-box">
+      <strong>⚠️ إرشادات السلامة والخصوصية (Pool Safety &amp; House Rules):</strong><br>
+      1. <strong>سور أمان المسبح:</strong> يُرجى إغلاق بوابة وقفل السور فور كل خروج، وعدم ترك الأطفال دون إشراف مباشر من الأهل.<br>
+      2. <strong>المحافظة على الهدوء والممتلكات:</strong> يُمنع إدخال ألعاب مائية أو معدات تضر بالمسطحات، ويلتزم الضيف بالتعويض عن أي تلفيات خارج الاستخدام المعتاد.<br>
+      3. <strong>التقييم الصادق في قوقل:</strong> رأيكم يفرق معنا كثيراً ويستغرق 15 ثانية فقط عبر مسح كود التقييم أدناه.
+    </div>
+
+    <div class="qr-grid-4">
+      <div class="qr-tile"><img src="assets/qr/qr_google_maps_review.png" alt="تقييم قوقل" /><strong>قيّمنا ⭐⭐⭐⭐⭐</strong><span>Google Maps Review</span></div>
+      <div class="qr-tile"><img src="assets/qr/qr_guest_guide.png" alt="دليل الضيف" /><strong>دليل الضيف الرقمي</strong><span>قواعد وموقع الشاليه</span></div>
+      <div class="qr-tile"><img src="assets/qr/qr_whatsapp_primary_0553453710.png" alt="واتساب الأساسي" /><strong>واتساب الأساسي</strong><span dir="ltr">0553453710</span></div>
+      <div class="qr-tile"><img src="assets/qr/qr_whatsapp_secondary_0565858321.png" alt="واتساب الثاني" /><strong>واتساب الثاني</strong><span dir="ltr">0565858321</span></div>
+    </div>
+
+    <div class="box" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:12px">
+      <div><strong>احجز إقامتك القادمة مباشرة (بدون رسوم منصات):</strong><br>وسط الأسبوع: 450 ريال | خميس/جمعة: 630 ريال | أسبوعي: 2,840 ريال | جلسة تصوير ساعتان: 320 ريال.</div>
+      <div dir="ltr" style="text-align:left"><strong>Direct Booking — Zero Fees:</strong><br>GPS: 26.344813, 44.021563<br>doort00qassim@gmail.com<br>nanamiturknanaturk-rgb.github.io/durrat-al-qassim/</div>
+    </div>
+
+    <div class="ftr"><span>شاليه درة القصيم — المالك: صالح الرشيد</span><span>القاع البارد، بريدة 52363 | لا يوجد ملعب أطفال</span><span>الأساسي: 0553453710 | الثاني: 0565858321</span></div>
+  </section>
+
+  <!-- PAGE 2: B2B Corporate, Clinics & Real Estate Pitch One-Pager -->
+  <section class="a4-page">
+    <div class="hdr-dark">
+      <div>
+        <span class="badge">صفحة 2 / 4 — ملف الشركات والعيادات والمكاتب العقارية</span>
+        <h1>بديل فندقي خاص + برنامج شراكة بدون تكلفة مقدمة</h1>
+        <p>Corporate Stays, Clinics &amp; Real Estate Referral Partnership — بريدة، القصيم</p>
+      </div>
+      <div style="text-align:left;direction:ltr;font-size:12.5px;font-weight:900;line-height:1.7">
+        0553453710<br>0565858321
+      </div>
+    </div>
+
+    <div class="box" style="font-size:12px;line-height:1.8">
+      <strong>لماذا تختار الشركات والعيادات والمكاتب العقارية شاليه درة القصيم؟</strong><br>
+      كوخ أوروبي خشبي خاص + مجلس كبير منفصل + حديقة ومواقف خاصة + مسبح بسور أمان للأطفال (ديسمبر 2026) + حارس للاستقبال والتنظيف • <strong>تقييم 5.0 على خرائط قوقل</strong> • موقع موثق بالإحداثيات (<span dir="ltr">26.344813, 44.021563</span>) • <strong>سند تأكيد حجز رسمي</strong>. (تنويه شفافية: لا يوجد ملعب أطفال).
+    </div>
+
+    <table>
+      <thead><tr><th>الباقة / الخدمة</th><th>الافتتاحي (ريال)</th><th>المستهدف (ريال)</th><th>العربون / الضمان المسترد</th><th>ملاحظات ومزايا B2B</th></tr></thead>
+      <tbody>
+        <tr><td>مبيت وسط الأسبوع (الأحد–الأربعاء)</td><td><strong>450</strong></td><td>500</td><td>30% / 300 ريال</td><td>دخول 4 م، خروج 11 ص</td></tr>
+        <tr><td>مبيت نهاية الأسبوع (خميس/جمعة)</td><td><strong>630</strong></td><td>700</td><td>30% / 300 ريال</td><td>مثالي للوفود والعائلات</td></tr>
+        <tr><td>إقامة أسبوعية (7 ليالٍ)</td><td><strong>2,840</strong></td><td>3,150</td><td>30% / 500 ريال</td><td>بديل أوسع وأوفر من الفندق</td></tr>
+        <tr><td>إقامة شهرية (30 ليلة)</td><td><strong>10,800</strong></td><td>12,000</td><td>30% / 1,000 ريال</td><td>مثالي للمهندسين والأطباء الزائرين</td></tr>
+        <tr><td>تأجير المجلس المنفصل (3 ساعات)</td><td><strong>270</strong></td><td>300</td><td>25% / 200 ريال</td><td>مدخل مستقل (6–8 أشخاص تخطيطياً)</td></tr>
+        <tr><td>اجتماع فرق عمل / ورشة</td><td><strong>320</strong></td><td>350</td><td>25% / 200 ريال</td><td>باقة 4 اجتماعات شهرية: 1,280 ريال</td></tr>
+        <tr><td>استوديو تصوير (ساعة / ساعتان / 4 س)</td><td><strong>180 / 320 / 540</strong></td><td>200 / 350 / 600</td><td>25% / 200–300 ريال</td><td>نادي الاستوديو الشهري: 1,280 ريال</td></tr>
+        <tr><td>مناسبة صغيرة / ملكة (موقع فقط)</td><td><strong>720 / 1,080</strong></td><td>800 / 1,200</td><td>30% / 700–1,000 ريال</td><td>استفسار وموافقة مسبقة (الملكة حتى 10)</td></tr>
+      </tbody>
+    </table>
+
+    <div class="box" style="border-color:#0f2620">
+      <strong style="font-size:13.5px;color:#0b1f1a">🤝 جدول الشراكات والعمولات المعتمدة (0 ريال اشتراك — صرف خلال 7 أيام من التحصيل):</strong>
+      <table style="margin-top:7px">
+        <thead><tr><th>فئة الشريك</th><th>النسبة / الميزة</th><th>الحد / الضوابط</th></tr></thead>
+        <tbody>
+          <tr><td>المصورات واستوديوهات الإنتاج</td><td><strong>10%</strong> عمولة</td><td>لحجوزات التصوير فقط (كود 30 يوماً)</td></tr>
+          <tr><td>منظمو المناسبات ومحلات الورد</td><td><strong>8%</strong> عمولة</td><td>بدون جمع مع خصم آخر</td></tr>
+          <tr><td>المكاتب العقارية ووسطاء الضيافة</td><td><strong>5%</strong> عمولة</td><td>بحد أقصى <strong>150 ريالاً</strong> للحجز</td></tr>
+          <tr><td>المؤثرون وصناع المحتوى</td><td><strong>10%</strong> عمولة</td><td>بحد أقصى <strong>100 ريال</strong> للحجز</td></tr>
+          <tr><td>الشركات والمجمعات الطبية والمدارس</td><td><strong>خصم مؤسسي مباشر 5%</strong></td><td>التزام تام: لا عمولات على المرضى</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="qr-grid-3">
+      <div class="qr-tile"><img src="assets/qr/qr_website_live.png" alt="الموقع الرسمي" /><strong>الموقع والصور والفيديو</strong><span>22 صفحة وحاسبة أسعار</span></div>
+      <div class="qr-tile"><img src="assets/qr/qr_partners_portal.png" alt="بوابة الشركاء" /><strong>أنشئ كود شراكتك</strong><span>في 10 ثوانٍ مجاناً</span></div>
+      <div class="qr-tile"><img src="assets/qr/qr_google_maps_review.png" alt="خرائط قوقل" /><strong>الموقع والتقييم 5.0</strong><span>القاع البارد — بريدة</span></div>
+    </div>
+
+    <div class="ftr"><span>للمعاينة المجانية وترتيب العقود: 0553453710 (أساسي) | 0565858321 (ثاني)</span><span dir="ltr">doort00qassim@gmail.com</span></div>
+  </section>
+
+  <!-- PAGE 3: 6 Cut-Out Luxury Dual-Number Business & Partner Cards -->
+  <section class="a4-page">
+    <div style="text-align:center;border-bottom:1.5px solid #c6a25c;padding-bottom:6px">
+      <span class="badge">صفحة 3 / 4 — قصّ على الخط المتقطع (6 بطاقات فاخرة)</span>
+      <h2 style="margin:4px 0 0;font-size:17px;color:#0b1f1a">بطاقات العمل والشراكة الرسمية — شاليه درة القصيم</h2>
+    </div>
+
+    <div class="cards-6">
+      <div class="bcard"><div><h3>شاليه درة القصيم</h3><p>كوخ أوروبي • مسبح مسوّر • مجلس منفصل<br>القاع البارد، بريدة | <span dir="ltr">7HR682VC+WJ</span></p><p dir="ltr" style="font-size:11.5px;font-weight:900;color:#fff;margin-top:5px">#1: 0553453710<br>#2: 0565858321</p><div class="ref-line">كود الشريك / الإحالة: ____________</div></div><div class="qr-mini"><img src="assets/qr/qr_website_live.png" alt="QR" /><span>الموقع والأسعار</span></div></div>
+      <div class="bcard"><div><h3>شاليه درة القصيم</h3><p>كوخ أوروبي • مسبح مسوّر • مجلس منفصل<br>القاع البارد، بريدة | <span dir="ltr">7HR682VC+WJ</span></p><p dir="ltr" style="font-size:11.5px;font-weight:900;color:#fff;margin-top:5px">#1: 0553453710<br>#2: 0565858321</p><div class="ref-line">كود الشريك / الإحالة: ____________</div></div><div class="qr-mini"><img src="assets/qr/qr_website_live.png" alt="QR" /><span>الموقع والأسعار</span></div></div>
+      <div class="bcard"><div><h3>شاليه درة القصيم</h3><p>كوخ أوروبي • مسبح مسوّر • مجلس منفصل<br>القاع البارد، بريدة | <span dir="ltr">7HR682VC+WJ</span></p><p dir="ltr" style="font-size:11.5px;font-weight:900;color:#fff;margin-top:5px">#1: 0553453710<br>#2: 0565858321</p><div class="ref-line">كود الشريك / الإحالة: ____________</div></div><div class="qr-mini"><img src="assets/qr/qr_website_live.png" alt="QR" /><span>الموقع والأسعار</span></div></div>
+      <div class="bcard"><div><h3>شاليه درة القصيم</h3><p>كوخ أوروبي • مسبح مسوّر • مجلس منفصل<br>القاع البارد، بريدة | <span dir="ltr">7HR682VC+WJ</span></p><p dir="ltr" style="font-size:11.5px;font-weight:900;color:#fff;margin-top:5px">#1: 0553453710<br>#2: 0565858321</p><div class="ref-line">كود الشريك / الإحالة: ____________</div></div><div class="qr-mini"><img src="assets/qr/qr_website_live.png" alt="QR" /><span>الموقع والأسعار</span></div></div>
+      <div class="bcard"><div><h3>شاليه درة القصيم</h3><p>كوخ أوروبي • مسبح مسوّر • مجلس منفصل<br>القاع البارد، بريدة | <span dir="ltr">7HR682VC+WJ</span></p><p dir="ltr" style="font-size:11.5px;font-weight:900;color:#fff;margin-top:5px">#1: 0553453710<br>#2: 0565858321</p><div class="ref-line">كود الشريك / الإحالة: ____________</div></div><div class="qr-mini"><img src="assets/qr/qr_website_live.png" alt="QR" /><span>الموقع والأسعار</span></div></div>
+      <div class="bcard"><div><h3>شاليه درة القصيم</h3><p>كوخ أوروبي • مسبح مسوّر • مجلس منفصل<br>القاع البارد، بريدة | <span dir="ltr">7HR682VC+WJ</span></p><p dir="ltr" style="font-size:11.5px;font-weight:900;color:#fff;margin-top:5px">#1: 0553453710<br>#2: 0565858321</p><div class="ref-line">كود الشريك / الإحالة: ____________</div></div><div class="qr-mini"><img src="assets/qr/qr_website_live.png" alt="QR" /><span>الموقع والأسعار</span></div></div>
+    </div>
+
+    <div class="ftr"><span>تُسلَّم للمكاتب العقارية والمصورات والعيادات وضيوف الشاليه مع كتابة كود الإحالة بالقلم</span><span dir="ltr">Durrat Al Qassim • 2026</span></div>
+  </section>
+
+  <!-- PAGE 4: 20-Point Caretaker Handover, 3h Cleaning & Child Pool-Fence Checklist -->
+  <section class="a4-page">
+    <div class="hdr-dark" style="padding:10px 15px">
+      <div>
+        <span class="badge">صفحة 4 / 4 — نموذج الفحص والتسليم الميداني للحارس</span>
+        <h2 style="font-size:17px">قائمة فحص الـ20 نقطة — التنظيف (3 ساعات) وسور المسبح وإعادة الضمان</h2>
+        <p>20-Point Caretaker Handover, Cleaning &amp; Child Pool-Fence Safety Checklist</p>
+      </div>
+      <div style="text-align:left;font-size:11px;font-weight:800;line-height:1.7">
+        التاريخ: ____/____/202__<br>رقم الحجز: __________
+      </div>
+    </div>
+
+    <div class="box" style="padding:7px 11px;font-size:11.5px;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px">
+      <div>اسم الضيف/الجهة: ___________________</div>
+      <div>الجوال: 05_____________</div>
+      <div>الضمان المسترد: 300 / 500 / 700 / 1,000</div>
+    </div>
+
+    <table class="chk-table">
+      <thead><tr><th style="width:28px">#</th><th>البند التشغيلي (عربي / English)</th><th style="width:68px">دخول (✓)</th><th style="width:68px">خروج (✓)</th><th style="width:120px">ملاحظات الحارس</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><strong>[أمان المسبح]</strong> سلامة وثبات سور المسبح بالكامل / Pool fence intact</td><td style="text-align:center"><span class="chk-box"></span></td><td style="text-align:center"><span class="chk-box"></span></td><td></td></tr>
+        <tr><td>2</td><td><strong>[أمان المسبح]</strong> بوابة السور والقفل يعملان بإحكام / Latch locks safely</td><td style="text-align:center"><span class="chk-box"></span></td><td style="text-align:center"><span class="chk-box"></span></td><td></td></tr>
+        <tr><td>3</td><td><strong>[أمان المسبح]</strong> نظافة المسبح وصفاء المياه والأرضية / Pool water &amp; deck</td><td style="text-align:center"><span class="chk-box"></span></td><td style="text-align:center"><span class="chk-box"></span></td><td></td></tr>
+        <tr><td>4</td><td><strong>[الكوخ]</strong> الباب الرئيسي والأقفال والنوافذ سليمة / Doors &amp; windows</td><td style="text-align:center"><span class="chk-box"></span></td><td style="text-align:center"><span class="chk-box"></span></td><td></td></tr>
+        <tr><td>5</td><td><strong>[الكوخ]</strong> غرفة النوم: تغيير المفارش والوسائد بالكامل / Fresh linens</td><td style="text-align:center"><span class="chk-box"></span></td><td style="text-align:center"><span class="chk-box"></span></td><td></td></tr>
+        <tr><td>6</td><td><strong>[الكوخ]</strong> التكييف والإضاءة والأسلاك الداخلية تعمل / AC &amp; lighting</td><td style="text-align:center"><span class="chk-box"></span></td><td style="text-align:center"><span class="chk-box"></span></td><td></td></tr>
+        <tr><td>7</td><td><strong>[الكوخ]</strong> الصالة الخشبية وطاولة الطعام والكنب نظيفة / Hall &amp; dining</td><td style="text-align:center"><span class="chk-box"></span></td><td style="text-align:center"><span class="chk-box"></span></td><td></td></tr>
+        <tr><td>8</td><td><strong>[الكوخ]</strong> الميكروويف والغلاية وركن الشاي نظيفة / Kitchenette check</td><td style="text-align:center"><span class="chk-box"></span></td><td style="text-align:center"><span class="chk-box"></span></td><td></td></tr>
+        <tr><td>9</td><td><strong>[الكوخ]</strong> عدم وجود أعطال أو تلف في الأرضيات أو الخشب / Wood intact</td><td style="text-align:center"><span class="chk-box"></span></td><td style="text-align:center"><span class="chk-box"></span></td><td></td></tr>
+        <tr><td>10</td><td><strong>[المجلس]</strong> نظافة الكنب والسجاد والمدخل المستقل / Separate majlis</td><td style="text-align:center"><span class="chk-box"></span></td><td style="text-align:center"><span class="chk-box"></span></td><td></td></tr>
+        <tr><td>11</td><td><strong>[المجلس]</strong> إضاءة السقف الحديثة والتكييف يعملان / Majlis AC &amp; LED</td><td style="text-align:center"><span class="chk-box"></span></td><td style="text-align:center"><span class="chk-box"></span></td><td></td></tr>
+        <tr><td>12</td><td><strong>[دورات المياه]</strong> تعقيم كامل + صابون + مناديل متوفرة / Bathrooms sanitized</td><td style="text-align:center"><span class="chk-box"></span></td><td style="text-align:center"><span class="chk-box"></span></td><td></td></tr>
+        <tr><td>13</td><td><strong>[دورات المياه]</strong> ضغط المياه والسخانات والتصريف سليم / Plumbing check</td><td style="text-align:center"><span class="chk-box"></span></td><td style="text-align:center"><span class="chk-box"></span></td><td></td></tr>
+        <tr><td>14</td><td><strong>[الحديقة]</strong> نظافة المسطحات الخضراء وطاولة الطعام الليلية / Garden</td><td style="text-align:center"><span class="chk-box"></span></td><td style="text-align:center"><span class="chk-box"></span></td><td></td></tr>
+        <tr><td>15</td><td><strong>[الحديقة]</strong> الإضاءة الخارجية تعمل بانتظام / Outdoor lights</td><td style="text-align:center"><span class="chk-box"></span></td><td style="text-align:center"><span class="chk-box"></span></td><td></td></tr>
+        <tr><td>16</td><td><strong>[المدخل]</strong> الموقف/الكراج والبوابة الخارجية خاليان من العوائق / Parking</td><td style="text-align:center"><span class="chk-box"></span></td><td style="text-align:center"><span class="chk-box"></span></td><td></td></tr>
+        <tr><td>17</td><td><strong>[النظافة]</strong> تفريغ جميع سلال المهملات وتنظيف الروائح / Trash &amp; odor</td><td style="text-align:center"><span class="chk-box"></span></td><td style="text-align:center"><span class="chk-box"></span></td><td></td></tr>
+        <tr><td>18</td><td><strong>[الجودة]</strong> بطاقة QR التقييم على الطاولة واضحة / Review QR placed</td><td style="text-align:center"><span class="chk-box"></span></td><td style="text-align:center"><span class="chk-box"></span></td><td></td></tr>
+        <tr><td>19</td><td><strong>[الفاصل]</strong> تأكيد إتمام فاصل الـ3 ساعات قبل الضيف التالي / 3h gap OK</td><td style="text-align:center"><span class="chk-box"></span></td><td style="text-align:center"><span class="chk-box"></span></td><td></td></tr>
+        <tr><td>20</td><td><strong>[المفاتيح]</strong> تسليم / استلام كامل المفاتيح والريموتات / Keys returned</td><td style="text-align:center"><span class="chk-box"></span></td><td style="text-align:center"><span class="chk-box"></span></td><td></td></tr>
+      </tbody>
+    </table>
+
+    <div class="box" style="padding:8px 12px;font-size:11.5px;display:grid;grid-template-columns:1fr 1fr;gap:12px;line-height:1.8">
+      <div><strong>قرار الضمان المسترد عند الخروج:</strong><br><span class="chk-box"></span> يُعاد الضمان كاملاً للضيف &nbsp; <span class="chk-box"></span> حجز مبلغ للصيانة: ______ ريال (تُرفق صور).<br>ملاحظات التوقيع / السبب: ___________________________</div>
+      <div><strong>التوقيعات الرسمية:</strong><br>توقيع الحارس (الفحص والتعقيم): ______________ الوقت: _____<br>توقيع الضيف / المستلم: ___________________ الوقت: _____</div>
+    </div>
+
+    <div class="ftr"><span>تنبيه: صوّر أي ملاحظة قبل التسليم وأرسلها للإدارة فوراً: 0553453710 | 0565858321</span><span>نموذج داخلي — شاليه درة القصيم (2026)</span></div>
+  </section>
+</body>
+</html>
