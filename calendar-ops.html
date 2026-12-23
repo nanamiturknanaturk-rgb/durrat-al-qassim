@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نظام إدارة الحجوزات والتقويم والعمولات (PMS Lite) — درة القصيم</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/site.css" />
+</head>
+<body class="dark-page">
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div>📅 نظام حجوزات داخلي مجاني (PMS Lite — حفظ محلي + تصدير CSV/JSON) • يمنع تضارب المواعيد تلقائياً</div>
+      <div class="topbar-phones">
+        <a href="tel:+966553453710"><span class="phone-tag">الأساسي:</span> 0553453710</a>
+        <a href="tel:+966565858321"><span class="phone-tag">الثاني الرسمي:</span> 0565858321</a>
+      </div>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="index.html"><div class="brand-mark">د</div><div class="brand-text"><strong>تقويم وإدارة درة القصيم</strong><span>Zero-Cost PMS Lite</span></div></a>
+      <button class="menu-btn" aria-label="القائمة">☰</button>
+      <nav class="nav-links">
+        <a href="index.html">الرئيسية</a>
+        <a href="command.html">لوحة الإدارة</a>
+        <a href="sales-kit.html">سكربتات المبيعات</a>
+        <a href="contract.html">سند التأكيد</a>
+        <a class="active" href="calendar-ops.html">التقويم والحجوزات</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="section-dark" style="padding-top:34px">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">تقويم واحد موحد • فاصل تنظيف 3 ساعات • حساب العمولات آلياً</span>
+        <h1 class="section-title">إدارة الحجوزات وكشف التضارب (صفر اشتراك)</h1>
+        <p class="section-lead">يكشف تلقائياً أي حجز مكرر أو حجز تصوير صباح خروج نزيل مبيت، ويحسب العمولات المعتمدة، مع تصدير CSV (يفتح بالعربي في Excel) ونسخة JSON للرفع على Google Drive.</p>
+      </div>
+
+      <div class="grid-4" style="margin-bottom:22px">
+        <div class="card"><div style="font-size:12.5px;color:var(--text-muted)">إجمالي الحجوزات المؤكدة</div><div id="kpiCnt" class="price-tag" style="color:var(--gold-light)">0</div></div>
+        <div class="card"><div style="font-size:12.5px;color:var(--text-muted)">إجمالي الإيراد المسجل</div><div id="kpiRev" class="price-tag" style="color:var(--gold-light)">0 ريال</div></div>
+        <div class="card"><div style="font-size:12.5px;color:var(--text-muted)">العربون المحصل / المتبقي</div><div id="kpiDep" style="font-size:20px;font-weight:900;color:#fff;margin-top:8px">0 / 0</div></div>
+        <div class="card"><div style="font-size:12.5px;color:var(--text-muted)">إجمالي العمولات المستحقة</div><div id="kpiCom" class="price-tag" style="color:#f87171">0 ريال</div></div>
+      </div>
+
+      <div id="conflictAlert" style="display:none;background:#7f1d1d;border:2px solid #f87171;color:#fff;border-radius:14px;padding:14px 18px;margin-bottom:18px;font-weight:800"></div>
+
+      <div class="card" style="margin-bottom:22px">
+        <h3 style="margin-bottom:12px">إضافة حجز جديد</h3>
+        <div class="form-grid" style="grid-template-columns:repeat(4,1fr)">
+          <div class="field"><label for="bDate">التاريخ</label><input id="bDate" type="date" /></div>
+          <div class="field"><label for="bSlot">الشريحة</label>
+            <select id="bSlot">
+              <option value="morning">صباحي (تصوير / مجلس / اجتماع)</option>
+              <option value="overnight">مسائي مبيت (4 م ← 11 ص)</option>
+              <option value="fullday">يوم كامل / أسبوعي / مناسبة</option>
+            </select>
+          </div>
+          <div class="field"><label for="bPkg">الباقة</label>
+            <select id="bPkg">
+              <option value="مبيت وسط الأسبوع" data-p="450" data-sec="300">مبيت وسط الأسبوع (450)</option>
+              <option value="مبيت خميس/جمعة" data-p="630" data-sec="300">مبيت خميس/جمعة (630)</option>
+              <option value="مبيت موسم" data-p="720" data-sec="300">مبيت موسم (720)</option>
+              <option value="إقامة أسبوعية" data-p="2840" data-sec="500">إقامة أسبوعية (2,840)</option>
+              <option value="إقامة شهرية" data-p="10800" data-sec="1000">إقامة شهرية (10,800)</option>
+              <option value="تصوير 1 ساعة" data-p="180" data-sec="200">تصوير ساعة (180)</option>
+              <option value="تصوير ساعتان" data-p="320" data-sec="200">تصوير ساعتان (320)</option>
+              <option value="تصوير 4 ساعات" data-p="540" data-sec="300">تصوير 4 ساعات (540)</option>
+              <option value="يوم إنتاج تصوير" data-p="1350" data-sec="300">يوم إنتاج (1,350)</option>
+              <option value="نادي الاستوديو 1280" data-p="1280" data-sec="300">نادي الاستوديو الشهري (1,280)</option>
+              <option value="مجلس 3 ساعات" data-p="270" data-sec="200">مجلس 3 ساعات (270)</option>
+              <option value="اجتماع فرق" data-p="320" data-sec="200">اجتماع فرق (320)</option>
+              <option value="مناسبة صغيرة" data-p="720" data-sec="700">مناسبة صغيرة (720)</option>
+              <option value="ملكة خاصة" data-p="1080" data-sec="1000">ملكة خاصة (1,080)</option>
+            </select>
+          </div>
+          <div class="field"><label for="bGuest">اسم الضيف / الجهة</label><input id="bGuest" type="text" placeholder="الاسم" /></div>
+          <div class="field"><label for="bPhone">جوال الضيف</label><input id="bPhone" type="text" dir="ltr" placeholder="05xxxxxxxx" /></div>
+          <div class="field"><label for="bTotal">الإجمالي (ريال)</label><input id="bTotal" type="number" value="450" /></div>
+          <div class="field"><label for="bPaid">العربون المدفوع</label><input id="bPaid" type="number" value="135" /></div>
+          <div class="field"><label for="bPartner">المصدر / الشريك</label>
+            <select id="bPartner">
+              <option value="direct">حجز مباشر (0%)</option>
+              <option value="photo">مصورة / استوديو (10%)</option>
+              <option value="event">منظم مناسبات (8%)</option>
+              <option value="re">مكتب عقاري (5% حد 150)</option>
+              <option value="inf">مؤثر / صانع محتوى (10% حد 100)</option>
+              <option value="corp">شركة / عيادة (خصم 5% مباشر)</option>
+            </select>
+          </div>
+          <div class="field"><label for="bCode">كود الإحالة</label><input id="bCode" type="text" dir="ltr" placeholder="DQ01" /></div>
+          <div class="field"><label for="bStatus">الحالة</label>
+            <select id="bStatus"><option value="مؤكد">مؤكد</option><option value="مبدئي">مبدئي</option><option value="مكتمل">مكتمل</option><option value="ملغى">ملغى</option></select>
+          </div>
+          <div class="field"><label for="bSec">حالة الضمان المسترد</label>
+            <select id="bSec"><option value="لم يُسلَّم">لم يُسلَّم</option><option value="محتجز">محتجز</option><option value="مُعاد للضيف">مُعاد للضيف</option></select>
+          </div>
+          <div class="field" style="display:flex;align-items:flex-end"><button class="btn btn-gold" style="width:100%" onclick="addBooking()">➕ إضافة للتقويم</button></div>
+        </div>
+      </div>
+
+      <div class="btn-row" style="margin-bottom:14px;justify-content:space-between">
+        <div class="btn-row">
+          <input id="fSearch" type="text" placeholder="ابحث بالاسم أو الكود أو التاريخ..." style="padding:9px 14px;border-radius:10px;border:1px solid var(--border-gold);background:#0c1d19;color:#fff;min-width:240px" oninput="renderBookings()" />
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-sm btn-gold" onclick="exportCSV()">📥 تصدير CSV (Excel)</button>
+          <button class="btn btn-sm btn-outline" onclick="exportJSON()">💾 نسخ احتياطي JSON</button>
+          <label class="btn btn-sm btn-dark" style="cursor:pointer">📤 استيراد JSON<input type="file" accept=".json" style="display:none" onchange="importJSON(event)" /></label>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>التاريخ</th><th>الشريحة</th><th>الباقة</th><th>الضيف / الجوال</th><th>الإجمالي</th><th>العربون</th><th>العمولة</th><th>الحالة</th><th>الضمان</th><th>إجراء</th></tr></thead>
+          <tbody id="bkBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer><div class="container copyright">أداة داخلية (noindex) — شاليه درة القصيم (صالح الرشيد) | الأساسي: 0553453710 | الثاني الرسمي: 0565858321</div></footer>
+  <script src="assets/js/site.js"></script>
+  <script>
+    const KEY = "durra_pms_bookings_v1";
+    function loadBks(){ try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch(e){ return []; } }
+    function saveBks(arr){ localStorage.setItem(KEY, JSON.stringify(arr)); }
+    function calcComm(total, type){
+      if(type==="photo") return Math.round(total * 0.10);
+      if(type==="event") return Math.round(total * 0.08);
+      if(type==="re") return Math.min(150, Math.round(total * 0.05));
+      if(type==="inf") return Math.min(100, Math.round(total * 0.10));
+      return 0;
+    }
+    function nextDay(ds){
+      const d = new Date(ds + "T12:00:00");
+      d.setDate(d.getDate() + 1);
+      return d.toISOString().slice(0,10);
+    }
+    function checkConflict(date, slot, arr){
+      const active = arr.filter(x => x.status !== "ملغى");
+      for(const x of active){
+        if(x.date === date && (x.slot === slot || x.slot === "fullday" || slot === "fullday")){
+          return `⚠️ تعارض مباشر: يوجد حجز (${x.pkg} - ${x.guest}) في نفس التاريخ (${date}) ونفس الفترة!`;
+        }
+        if(slot === "morning" && x.slot === "overnight" && nextDay(x.date) === date){
+          return `⚠️ تعارض فاصل التنظيف: يوجد مبيت ليلة (${x.date}) لضيف (${x.guest}) يخرج الساعة 11 ص صباح (${date}) — ممنوع حجز تصوير/ورشة نفس الصباح!`;
+        }
+        if(slot === "overnight" && x.slot === "morning" && nextDay(date) === x.date){
+          return `⚠️ تعارض فاصل التنظيف: يوجد حجز صباحي (${x.pkg}) يوم خروج هذا المبيت (${x.date})!`;
+        }
+      }
+      return "";
+    }
+    function addBooking(){
+      const date = bDate.value;
+      if(!date){ alert("اختر التاريخ أولاً."); return; }
+      const arr = loadBks();
+      const slot = bSlot.value;
+      const warn = checkConflict(date, slot, arr);
+      const alertBox = document.getElementById("conflictAlert");
+      if(warn){
+        alertBox.textContent = warn;
+        alertBox.style.display = "block";
+        if(!confirm(warn + "\nهل تريد الإضافة على أي حال؟")) return;
+      } else {
+        alertBox.style.display = "none";
+      }
+      const total = +bTotal.value || 0;
+      const ptype = bPartner.value;
+      arr.push({
+        id: "BK-" + Date.now(),
+        date, slot,
+        pkg: bPkg.value,
+        guest: bGuest.value.trim() || "ضيف كريم",
+        phone: bPhone.value.trim() || "—",
+        total,
+        paid: +bPaid.value || 0,
+        partnerType: ptype,
+        code: bCode.value.trim() || "مباشر",
+        comm: calcComm(total, ptype),
+        status: bStatus.value,
+        sec: bSec.value
+      });
+      saveBks(arr);
+      renderBookings();
+    }
+    function delBk(id){
+      if(!confirm("حذف هذا الحجز من التقويم المحلي؟")) return;
+      saveBks(loadBks().filter(x => x.id !== id));
+      renderBookings();
+    }
+    function renderBookings(){
+      const slotLbl = { morning:"صباحي", overnight:"مبيت 4م–11ص", fullday:"يوم/أسبوع/مناسبة" };
+      const q = (fSearch.value || "").trim().toLowerCase();
+      const all = loadBks().sort((a,b) => a.date.localeCompare(b.date));
+      const active = all.filter(x => x.status !== "ملغى");
+      kpiCnt.textContent = active.length;
+      const rev = active.reduce((s,x)=>s+(+x.total||0),0);
+      const paid = active.reduce((s,x)=>s+(+x.paid||0),0);
+      const comm = active.reduce((s,x)=>s+(+x.comm||0),0);
+      kpiRev.textContent = rev.toLocaleString("en") + " ريال";
+      kpiDep.textContent = `${paid.toLocaleString("en")} / ${(rev-paid).toLocaleString("en")}`;
+      kpiCom.textContent = comm.toLocaleString("en") + " ريال";
+
+      const shown = all.filter(x => !q || (x.guest+x.code+x.date+x.pkg).toLowerCase().includes(q));
+      bkBody.innerHTML = shown.length ? "" : `<tr><td colspan="10" style="text-align:center;color:#64748b">لا توجد حجوزات مسجلة بعد — أضف أول حجز من النموذج أعلاه.</td></tr>`;
+      shown.forEach(x => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td dir="ltr">${x.date}</td><td>${slotLbl[x.slot]||x.slot}</td><td>${x.pkg}</td><td>${x.guest}<br><small dir="ltr">${x.phone}</small></td><td>${x.total}</td><td>${x.paid}</td><td>${x.comm} <small>(${x.code})</small></td><td>${x.status}</td><td>${x.sec}</td><td><a href="contract.html" style="color:#0d5c3d;font-weight:800">عقد</a> | <button onclick="delBk('${x.id}')" style="background:none;border:0;color:#b91c1c;cursor:pointer;font-weight:800">حذف</button></td>`;
+        bkBody.appendChild(tr);
+      });
+    }
+    function exportCSV(){
+      const arr = loadBks();
+      const hdr = ["Date","Slot","Package","Guest","Phone","Total_SAR","Deposit_Paid","Commission_SAR","Code","Status","Security_Deposit"];
+      const lines = [hdr.join(",")].concat(arr.map(x => [x.date,x.slot,x.pkg,x.guest,x.phone,x.total,x.paid,x.comm,x.code,x.status,x.sec].map(v=>`"${String(v).replace(/"/g,'""')}"`).join(",")));
+      const blob = new Blob(["\uFEFF" + lines.join("\r\n")], {type:"text/csv;charset=utf-8;"});
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "durrat_alqassim_bookings.csv"; a.click();
+    }
+    function exportJSON(){
+      const blob = new Blob([JSON.stringify(loadBks(), null, 2)], {type:"application/json"});
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "durrat_alqassim_bookings_backup.json"; a.click();
+    }
+    function importJSON(ev){
+      const f = ev.target.files[0]; if(!f) return;
+      const r = new FileReader();
+      r.onload = () => { try { const data = JSON.parse(r.result); if(Array.isArray(data)){ saveBks(data); renderBookings(); alert("تم الاستيراد بنجاح!"); } } catch(e){ alert("ملف غير صالح."); } };
+      r.readAsText(f);
+    }
+    document.addEventListener("DOMContentLoaded", () => {
+      bPkg.addEventListener("change", () => {
+        const p = +bPkg.options[bPkg.selectedIndex].dataset.p;
+        bTotal.value = p;
+        bPaid.value = Math.round(p * 0.3);
+      });
+      bDate.value = new Date().toISOString().slice(0,10);
+      renderBookings();
+    });
+  </script>
+</body>
+</html>
