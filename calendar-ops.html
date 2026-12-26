@@ -29,6 +29,7 @@
         <a href="contract.html">سند التأكيد</a>
         <a class="active" href="calendar-ops.html">التقويم والحجوزات</a>
         <a href="print-pack.html">حزمة الطباعة</a>
+        <a href="social-autopilot.html">النشر التلقائي</a>
       </nav>
     </div>
   </header>
@@ -57,7 +58,7 @@
           <div class="field"><label for="bSlot">الشريحة</label>
             <select id="bSlot">
               <option value="morning">صباحي (تصوير / مجلس / اجتماع)</option>
-              <option value="overnight">مسائي مبيت (4 م ← 11 ص)</option>
+              <option value="overnight">مسائي مبيت (4 م ← 12 ظهراً)</option>
               <option value="fullday">يوم كامل / أسبوعي / مناسبة</option>
             </select>
           </div>
@@ -149,7 +150,7 @@
           return `⚠️ تعارض مباشر: يوجد حجز (${x.pkg} - ${x.guest}) في نفس التاريخ (${date}) ونفس الفترة!`;
         }
         if(slot === "morning" && x.slot === "overnight" && nextDay(x.date) === date){
-          return `⚠️ تعارض فاصل التنظيف: يوجد مبيت ليلة (${x.date}) لضيف (${x.guest}) يخرج الساعة 11 ص صباح (${date}) — ممنوع حجز تصوير/ورشة نفس الصباح!`;
+          return `⚠️ تعارض فاصل التنظيف: يوجد مبيت ليلة (${x.date}) لضيف (${x.guest}) يخرج الساعة 12 ظهراً صباح (${date}) — ممنوع حجز تصوير/ورشة نفس الصباح!`;
         }
         if(slot === "overnight" && x.slot === "morning" && nextDay(date) === x.date){
           return `⚠️ تعارض فاصل التنظيف: يوجد حجز صباحي (${x.pkg}) يوم خروج هذا المبيت (${x.date})!`;

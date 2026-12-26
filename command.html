@@ -32,6 +32,7 @@
         <a href="contract.html">سند التأكيد</a>
         <a href="calendar-ops.html">التقويم والحجوزات</a>
         <a href="print-pack.html">حزمة الطباعة</a>
+        <a href="social-autopilot.html">النشر التلقائي</a>
       </nav>
     </div>
   </header>
@@ -41,7 +42,7 @@
       <div class="section-head">
         <span class="eyebrow">استراتيجية تقسيم اليوم (Day-Part Yield Management)</span>
         <h2 class="section-title">محاكي الإيرادات الشهرية وربحية الشرائح</h2>
-        <p class="section-lead">القاعدة الذهبية: تقويم واحد فقط بدون تضارب — لا تصوير صباح خروج نزيل، وفاصل تنظيف إلزامي 3 ساعات.</p>
+        <p class="section-lead">القاعدة الذهبية: تقويم واحد فقط بدون تضارب — لا تصوير صباح خروج نزيل، وفاصل تجهيز وتنظيف 4 ساعات (20 ساعة للإقامة).</p>
       </div>
       <div class="grid-2">
         <div class="card">
@@ -125,7 +126,7 @@
       kNet.textContent = net.toLocaleString("en") + " ريال";
     }
     function genSlotAlert(){
-      slotOut.textContent = `تنبيه توفر سريع لشركائنا في بريدة — شاليه درة القصيم (القاع البارد) 🏡\nالموعد الشاغر: ${sDay.value}\nالشريحة: ${sSlot.value}\nالسعر المعتمد: ${sPrice.value}\n(مسبح بسور أمان للأطفال + كوخ أوروبي + مجلس منفصل)\nأولوية الحجز مع تسجيل الإحالة باسمكم:\nhttps://nanamiturknanaturk-rgb.github.io/durrat-al-qassim/\nللتأكيد الفوري: الأساسي 0553453710 | الثاني الرسمي 0565858321`;
+      slotOut.textContent = `تنبيه توفر سريع لشركائنا في بريدة — شاليه درة القصيم (القاع البارد) 🏡\nالموعد الشاغر: ${sDay.value}\nالشريحة: ${sSlot.value}\nالسعر المعتمد: ${sPrice.value}\n(مسبح مدفّأ بسور أمان للأطفال + كوخ أوروبي + مجلس منفصل)\nأولوية الحجز مع تسجيل الإحالة باسمكم:\nhttps://nanamiturknanaturk-rgb.github.io/durrat-al-qassim/\nللتأكيد الفوري: الأساسي 0553453710 | الثاني الرسمي 0565858321`;
     }
     document.addEventListener("DOMContentLoaded", ()=>{
       ["mMid","mWkd","mPh2","mPh4","mMtg","mFix"].forEach(id=>document.getElementById(id).addEventListener("input",calcYield));
